@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Yusuf Emre Beytekin: Statistics student at Marmara University building data science and AI projects.">
+<meta name="description" content="Yusuf Emre Beytekin, Statistics student at Marmara University working on data science and AI.">
 <title>Yusuf Emre Beytekin</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap">
 <style>
@@ -110,7 +110,18 @@ h1 span { display: block; }
 .strip.tall { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .strip figure { margin: 0; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .strip img { width: 100%; max-width: 100%; height: auto; border-radius: 16px; display: block; }
+.strip:not(.tall) figure:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .strip figcaption { font-weight: 600; font-size: 0.95rem; }
+
+/* Also */
+.also { display: flex; flex-direction: column; gap: 28px; }
+.certs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 16px; }
+.cert { display: flex; flex-direction: column; gap: 6px; min-width: 0; color: var(--ink); text-decoration: none; }
+.cert img { width: 100%; max-width: 100%; aspect-ratio: 3 / 2; object-fit: contain; border-radius: 14px; border: 1px solid var(--rule); background: #fff; display: block; }
+.cert-name { font-weight: 600; font-size: 1rem; margin-top: 4px; }
+.cert-meta { color: var(--muted); font-size: 0.9rem; }
+.cert:hover .cert-name { color: var(--cobalt); text-decoration: underline; }
+.also .extras { flex-direction: row; flex-wrap: wrap; gap: 16px 56px; padding-top: 0; }
 
 /* Closing */
 .closing { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: end; padding-top: 40px; border-top: 1px solid var(--rule); }
@@ -131,11 +142,13 @@ h1 span { display: block; }
   .strip { grid-template-columns: 1fr; gap: 18px; }
   .strip.tall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .closing { grid-template-columns: 1fr; }
+  .certs { grid-template-columns: 1fr; }
 }
 </style>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "19027b2435584a2ca581ab92851ce74f"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
 <body>
+
 <main class="page">
   <header class="hero">
     <div class="hero-text">
@@ -157,7 +170,7 @@ h1 span { display: block; }
   <section class="work" aria-labelledby="work">
     <div class="work-head">
       <h2 id="work">Things I have built</h2>
-      <p>Three projects, from a language model competition to a volunteer admin panel and a model running live in the cloud.</p>
+      <p>Three projects, from a language model competition to a model running live in the cloud and a volunteer admin panel.</p>
     </div>
 
     <article class="project">
@@ -181,6 +194,21 @@ h1 span { display: block; }
     </article>
 
     <article class="project flip">
+      <a class="media" href="https://yusufbeytekin.codes"><img loading="lazy" decoding="async" src="images/car-price-prediction-app.jpg" alt="Car price prediction app showing 91.9% R² from cross-validation"></a>
+      <div class="info">
+        <h3>Car Price Prediction App</h3>
+        <span class="tag">Live on AWS</span>
+        <ul>
+          <li>LightGBM model trained on 9,652 used-car listings scraped from arabam.com; 91.9% R² and 11.6% MAPE in 5-fold cross-validation.</li>
+          <li>Runs on a serverless AWS setup (S3, CloudFront, API Gateway, Lambda containers, ECR), built with Terraform.</li>
+          <li>Keeps costs low with CloudFront caching, API Gateway rate limits and capped Lambda concurrency.</li>
+        </ul>
+        <p class="stack">Python, LightGBM, AWS, Terraform, Cloudflare DNS</p>
+        <div class="links"><a href="https://yusufbeytekin.codes">Try it at yusufbeytekin.codes</a></div>
+      </div>
+    </article>
+
+    <article class="project">
       <a class="media" href="https://tog-dashboard.yusufbeytekin.codes/"><img loading="lazy" decoding="async" src="images/overview-page-of-the-tog-admin-panel.jpg" alt="Overview page of the TOG admin panel"></a>
       <div class="info">
         <h3>TOG Volunteer Analytics Dashboard</h3>
@@ -195,74 +223,7 @@ h1 span { display: block; }
         <div class="links"><a href="https://tog-dashboard.yusufbeytekin.codes/">Open the prototype</a></div>
       </div>
     </article>
-
-    <article class="project">
-      <a class="media" href="https://yusufbeytekin.codes"><img loading="lazy" decoding="async" src="images/car-price-prediction-app.jpg" alt="Car price prediction app showing 91.9% R² from cross-validation"></a>
-      <div class="info">
-        <h3>Car Price Prediction App</h3>
-        <span class="tag">Live on AWS</span>
-        <ul>
-          <li>LightGBM model trained on 9,652 used-car listings scraped from arabam.com; 91.9% R² and 11.6% MAPE in 5-fold cross-validation.</li>
-          <li>Runs on a serverless AWS setup (S3, CloudFront, API Gateway, Lambda containers, ECR), built with Terraform.</li>
-          <li>Keeps costs low with CloudFront caching, API Gateway rate limits and capped Lambda concurrency.</li>
-        </ul>
-        <p class="stack">Python, LightGBM, AWS, Terraform, Cloudflare DNS</p>
-        <div class="links"><a href="https://yusufbeytekin.codes">Try it at yusufbeytekin.codes</a></div>
-      </div>
-    </article>
   </section>
-
-  <div class="story">
-    <section aria-labelledby="path">
-      <h2 id="path">Where I have been</h2>
-      <div class="timeline">
-        <div class="event">
-          <span class="when">Nov 2026</span>
-          <h3>Mastercard Advisors &amp; Consulting Job Simulation, Forage</h3>
-          <p>Analyzed promotion results from 25 stores, designed a Test &amp; Learn plan with 12 matched store pairs and presented recommendations to the client’s leadership.</p>
-        </div>
-        <div class="event">
-          <span class="when">Feb – Jul 2026</span>
-          <h3>Erasmus exchange, University of Salamanca, Spain</h3>
-          <p>One semester of courses abroad.</p>
-        </div>
-        <div class="event">
-          <span class="when">Nov 2025 – Feb 2026</span>
-          <h3>Student Operations Assistant, Marmara University Sports Center</h3>
-          <p>Daily operations of the university fitness center and sports halls.</p>
-        </div>
-        <div class="event">
-          <span class="when">Since 2025</span>
-          <h3>Volunteer, Community Volunteers Foundation (TOG)</h3>
-          <p>Workshops for children aged 3–6 in the Yarınlara Kartopu project with Yapı Kredi, and disaster volunteering training in an EU-funded project.</p>
-        </div>
-        <div class="event">
-          <span class="when">2024 – 2028 (expected)</span>
-          <h3>Bachelor’s in Statistics, Marmara University</h3>
-          <p>Istanbul, Turkey</p>
-        </div>
-      </div>
-    </section>
-
-    <section aria-labelledby="extras">
-      <h2 id="extras">Also</h2>
-      <div class="extras">
-        <div>
-          <h3>Certificates</h3>
-          <p>HarvardX: Data Science: Building Machine Learning Models</p>
-          <p>IBM: Python for Data Science, AI &amp; Development</p>
-        </div>
-        <div>
-          <h3>Languages</h3>
-          <p>Turkish (native), English (fluent), Spanish (A2)</p>
-        </div>
-        <div>
-          <h3>Tools I use most</h3>
-          <p>Python, PyTorch, Hugging Face, LightGBM, AWS, Terraform</p>
-        </div>
-      </div>
-    </section>
-  </div>
 
   <section class="travel" aria-labelledby="travel">
     <div class="travel-head">
@@ -280,10 +241,39 @@ h1 span { display: block; }
       <figure><img src="images/yusuf-at-the-old-town-of-ghent.jpg" alt="Yusuf at the old town of Ghent" loading="lazy"><figcaption>Ghent, Belgium</figcaption></figure>
       <figure><img src="images/yusuf-at-an-amsterdam-canal.jpg" alt="Yusuf at an Amsterdam canal" loading="lazy"><figcaption>Amsterdam, Netherlands</figcaption></figure>
       <figure><img src="images/yusuf-at-the-water-in-stockholm.jpg" alt="Yusuf at the water in Stockholm" loading="lazy"><figcaption>Stockholm, Sweden</figcaption></figure>
+      <figure><img src="images/yusuf-at-st-mary-s-basilica-in-krak-w.jpg" alt="Yusuf at St. Mary's Basilica in Kraków" loading="lazy"><figcaption>Kraków, Poland</figcaption></figure>
     </div>
     <div class="strip tall">
       <figure><img src="images/portrait-of-yusuf-emre-beytekin-in-paris.jpg" alt="Yusuf at the Eiffel Tower" loading="lazy"><figcaption>Paris, France</figcaption></figure>
       <figure><img src="images/yusuf-at-akdamar-church.jpg" alt="Yusuf at Akdamar Church" loading="lazy"><figcaption>Akdamar Island, Van</figcaption></figure>
+      <figure><img src="images/yusuf-at-the-bmw-headquarters-in-munich.jpg" alt="Yusuf at the BMW headquarters in Munich" loading="lazy"><figcaption>Munich, Germany</figcaption></figure>
+      <figure><img src="images/yusuf-at-the-berlin-tv-tower.jpg" alt="Yusuf at the Berlin TV Tower" loading="lazy"><figcaption>Berlin, Germany</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="also" aria-labelledby="extras">
+    <h2 id="extras">Also</h2>
+    <div class="certs">
+      <a class="cert" href="https://courses.edx.org/certificates/942eca2e27b644cab75e93c02e696524">
+        <img src="images/harvardx-verified-certificate-for-data-s.jpg" alt="HarvardX verified certificate for Data Science: Building Machine Learning Models" loading="lazy">
+        <span class="cert-name">Data Science: Building Machine Learning Models</span>
+        <span class="cert-meta">HarvardX, edX &middot; August 2025 &middot; Verify</span>
+      </a>
+      <a class="cert" href="https://www.coursera.org/account/accomplishments/verify/VUK64GH8VQAJ">
+        <img src="images/ibm-course-certificate-for-python-for-da.jpg" alt="IBM course certificate for Python for Data Science and AI on Coursera" loading="lazy">
+        <span class="cert-name">Python for Data Science, AI &amp; Development</span>
+        <span class="cert-meta">IBM, Coursera &middot; July 2025 &middot; Verify</span>
+      </a>
+    </div>
+    <div class="extras">
+      <div>
+        <h3>Languages</h3>
+        <p>Turkish (native), English (fluent), Spanish (A2)</p>
+      </div>
+      <div>
+        <h3>Tools I use most</h3>
+        <p>Python, PyTorch, Hugging Face, LightGBM, AWS, Terraform</p>
+      </div>
     </div>
   </section>
 
@@ -309,5 +299,6 @@ document.getElementById('copy').addEventListener('click', function () {
   } catch (e) { select(); }
 });
 </script>
+
 </body>
 </html>
