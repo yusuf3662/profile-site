@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Yusuf Emre Beytekin: Statistics student at Marmara University building data science and AI projects.">
+<title>Yusuf Emre Beytekin</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+/*
+  Direction: a personal profile that reads like a field notebook of a data student who travels.
+  Photo-led hero (portrait beside a very large name), projects as wide alternating rows with real
+  screenshots, a dated timeline, and a travel photo grid.
+  The bold element is the oversized name; everything else is calm, light and airy.
+*/
+:root {
+  --paper: #f3f4ef;
+  --card: #fbfbf8;
+  --ink: #13201a;
+  --muted: #5d6a62;
+  --rule: #d8ddd3;
+  --cobalt: #2a4fdc;
+  --tint: #e4e9fb;
+  --display: "Bricolage Grotesque", "Segoe UI", Helvetica, Arial, sans-serif;
+  --text: "Instrument Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0f1512; --card: #161e1a; --ink: #e7ebe5; --muted: #9aa69f; --rule: #28322d;
+    --cobalt: #93a9ff; --tint: #1e2847;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0f1512; --card: #161e1a; --ink: #e7ebe5; --muted: #9aa69f; --rule: #28322d;
+  --cobalt: #93a9ff; --tint: #1e2847;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--paper); color: var(--ink);
+  font-family: var(--text); font-size: 17px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.page { max-width: 1120px; margin: 0 auto; padding-block: 40px 56px; display: flex; flex-direction: column; gap: 96px; }
+p { margin: 0; }
+a { color: var(--cobalt); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; border-radius: 4px; }
+h2 { font-family: var(--display); font-weight: 700; font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.05; letter-spacing: -0.02em; margin: 0; }
+
+/* Hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 48px; align-items: end; }
+.hero-text { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+.place { color: var(--muted); font-size: 0.95rem; }
+h1 { font-family: var(--display); font-weight: 800; font-size: clamp(3.2rem, 9.5vw, 7.4rem); line-height: 0.9; letter-spacing: -0.045em; margin: 0; }
+h1 span { display: block; }
+.statement { font-family: var(--display); font-weight: 500; font-size: clamp(1.25rem, 2.4vw, 1.6rem); line-height: 1.3; letter-spacing: -0.01em; max-width: 30ch; }
+.bio { max-width: 58ch; color: var(--muted); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
+.btn { display: inline-flex; align-items: center; font: inherit; font-size: 0.95rem; font-weight: 600; padding: 10px 18px; border-radius: 999px; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); text-decoration: none; cursor: pointer; }
+.btn:hover { background: var(--ink); color: var(--paper); }
+.btn.solid { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
+.btn.solid:hover { filter: brightness(1.08); background: var(--cobalt); color: #fff; }
+.mailtext { color: var(--muted); font-size: 0.95rem; user-select: all; }
+.portrait { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.portrait img { width: 100%; max-width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 62%; border-radius: 22px; display: block; }
+.portrait figcaption { color: var(--muted); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+
+/* Projects */
+.work { display: flex; flex-direction: column; gap: 40px; }
+.work-head { display: flex; flex-direction: column; gap: 10px; }
+.work-head p { color: var(--muted); max-width: 56ch; }
+.project { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 40px; align-items: center; padding-top: 40px; border-top: 1px solid var(--rule); }
+.project.flip .media { order: 2; }
+.media { display: block; border-radius: 18px; overflow: hidden; border: 1px solid var(--rule); background: var(--card); aspect-ratio: 16 / 10; max-width: 100%; }
+.media img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; }
+.scoreboard { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 8px; padding: 32px; background: var(--tint); border-color: transparent; text-decoration: none; color: var(--ink); }
+.scoreboard b { font-family: var(--display); font-weight: 800; font-size: clamp(4rem, 12vw, 7rem); line-height: 0.85; letter-spacing: -0.05em; color: var(--cobalt); }
+.scoreboard span { font-size: 1rem; color: var(--ink); }
+.scoreboard small { font-size: 0.9rem; color: var(--muted); }
+.info { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.info h3 { font-family: var(--display); font-weight: 700; font-size: 1.7rem; line-height: 1.1; letter-spacing: -0.02em; margin: 0; }
+.tag { align-self: flex-start; font-size: 0.85rem; font-weight: 600; color: var(--cobalt); background: var(--tint); padding: 3px 12px; border-radius: 999px; }
+.info ul { margin: 0; padding-left: 1.1em; display: flex; flex-direction: column; gap: 5px; }
+.info li::marker { color: var(--muted); }
+.stack { color: var(--muted); font-size: 0.92rem; }
+.links { display: flex; flex-wrap: wrap; gap: 6px 20px; font-weight: 600; font-size: 0.97rem; }
+
+/* Timeline */
+.story { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; }
+.story section { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+.story h2 { font-size: clamp(1.6rem, 3vw, 2rem); }
+.timeline { display: flex; flex-direction: column; gap: 0; border-left: 2px solid var(--rule); margin-left: 6px; }
+.event { position: relative; padding: 0 0 24px 24px; display: flex; flex-direction: column; gap: 2px; }
+.event:last-child { padding-bottom: 0; }
+.event::before { content: ""; position: absolute; left: -7px; top: 8px; width: 12px; height: 12px; border-radius: 50%; background: var(--paper); border: 2px solid var(--cobalt); }
+.event .when { color: var(--cobalt); font-size: 0.88rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.event h3 { font-size: 1.05rem; font-weight: 600; line-height: 1.4; margin: 0; }
+.event p { color: var(--muted); font-size: 0.97rem; }
+.extras { display: flex; flex-direction: column; gap: 16px; padding-top: 6px; }
+.extras h3 { font-size: 1rem; font-weight: 600; margin: 0 0 4px; }
+.extras p { color: var(--muted); font-size: 0.97rem; }
+
+/* Travel */
+.travel { display: flex; flex-direction: column; gap: 24px; }
+.travel-head { display: flex; flex-direction: column; gap: 10px; }
+.travel-head p { color: var(--muted); max-width: 56ch; }
+.strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 16px; }
+.strip.tall { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.strip figure { margin: 0; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.strip img { width: 100%; max-width: 100%; height: auto; border-radius: 16px; display: block; }
+.strip figcaption { font-weight: 600; font-size: 0.95rem; }
+
+/* Closing */
+.closing { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: end; padding-top: 40px; border-top: 1px solid var(--rule); }
+.closing p.big { font-family: var(--display); font-weight: 700; font-size: clamp(1.6rem, 4vw, 2.4rem); line-height: 1.1; letter-spacing: -0.02em; max-width: 22ch; }
+
+@media (max-width: 900px) {
+  .project, .project.flip { grid-template-columns: 1fr; gap: 22px; }
+  .project.flip .media { order: 0; }
+  .story { grid-template-columns: 1fr; gap: 48px; }
+}
+@media (max-width: 720px) {
+  body { font-size: 16px; }
+  .page { padding-block: 24px 44px; gap: 64px; }
+  .hero { grid-template-columns: 1fr; gap: 24px; }
+  .portrait { order: -1; }
+  .portrait img { aspect-ratio: 5 / 4; object-position: 50% 70%; border-radius: 18px; }
+  .hero-text { gap: 16px; }
+  .strip { grid-template-columns: 1fr; gap: 18px; }
+  .strip.tall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .closing { grid-template-columns: 1fr; }
+}
+</style>
+<!-- Cloudflare Web Analytics: buraya Cloudflare panelindeki <script defer ...beacon.min.js...> satiri gelecek -->
+</head>
+<body>
+<main class="page">
+  <header class="hero">
+    <div class="hero-text">
+      <p class="place">Istanbul, Turkey</p>
+      <h1><span>Yusuf Emre</span><span>Beytekin</span></h1>
+      <p class="statement">Data science and AI student who learns by building and loves exploring new places.</p>
+      <p class="bio">I am a third-year Statistics student at Marmara University. I like picking up new tools, turning ideas into working projects and seeing how things are done in other places. I spent February to July 2026 at the University of Salamanca in Spain as an Erasmus exchange student, and I travel whenever I get the chance.</p>
+      <div class="actions">
+        <a class="btn solid" href="https://github.com/yusuf3662">GitHub</a>
+        <button class="btn" id="copy" type="button">Copy email</button>
+        <span class="mailtext" id="mail">yusufbeytekin@marun.edu.tr</span>
+      </div>
+    </div>
+    <figure class="portrait">
+      <img src="images/portrait-of-yusuf-emre-beytekin-in-paris.jpg" alt="Portrait of Yusuf Emre Beytekin in Paris">
+    </figure>
+  </header>
+
+  <section class="work" aria-labelledby="work">
+    <div class="work-head">
+      <h2 id="work">Things I have built</h2>
+      <p>Three projects, from a language model competition to a volunteer admin panel and a model running live in the cloud.</p>
+    </div>
+
+    <article class="project">
+      <a class="media" href="https://www.kaggle.com/competitions/hepsiburada-hackathon-kaggle-etabi/overview"><img loading="lazy" decoding="async" src="images/kaggle-page-of-the-hepsiburada-hackathon.jpg" alt="Kaggle page of the Hepsiburada Hackathon, TEKNOFEST 2025"></a>
+      <div class="info">
+        <h3>Hepsiburada NLP Competition</h3>
+        <span class="tag">Top 20 of 255 teams</span>
+        <p>Kaggle stage of the TEKNOFEST 2025 Hepsiburada hackathon on AI-supported address resolution, held from 15 to 28 August 2025 with 687 participants.</p>
+        <ul>
+          <li>Fine-tuned XLM-RoBERTa with LoRA to classify Turkish address text.</li>
+          <li>Built the full pipeline in PyTorch and Hugging Face, with Regex preprocessing.</li>
+          <li>Improved results with data augmentation and gradient accumulation.</li>
+        </ul>
+        <p class="stack">Python, PyTorch, Hugging Face, LoRA</p>
+        <div class="links">
+          <a href="https://www.kaggle.com/competitions/hepsiburada-hackathon-kaggle-etabi/overview">Competition on Kaggle</a>
+          <a href="https://www.kaggle.com/competitions/hepsiburada-hackathon-kaggle-etabi/leaderboard">Leaderboard</a>
+          <a href="https://github.com/yusuf3662/hepsiburada_address_classification">Source code</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="project flip">
+      <a class="media" href="https://tog-dashboard.yusufbeytekin.codes/"><img loading="lazy" decoding="async" src="images/overview-page-of-the-tog-admin-panel.jpg" alt="Overview page of the TOG admin panel"></a>
+      <div class="info">
+        <h3>TOG Volunteer Analytics Dashboard</h3>
+        <span class="tag">Admin panel prototype</span>
+        <p>I have been an active volunteer at TOG (Community Volunteers Foundation) for a year and a half. Since 2002, the foundation has supported young people running social responsibility projects through university clubs across Turkey, and it is now preparing a mobile app for its volunteers. When the app needed help with its data, I took the chance to volunteer on the technical side too: I analyzed the data and turned it into an admin panel for the foundation’s managers.</p>
+        <ul>
+          <li>Nine views cover volunteers and onboarding, university communities, events and impact, training, engagement, roles and data quality.</li>
+          <li>Every view can be filtered by period and is compared with the same period a year earlier.</li>
+          <li>Wrote a dictionary of 18 metrics, each with its formula, source tables, owner team and whether today’s backend can already calculate it.</li>
+          <li>Runs on synthetic data, so no real volunteer information is shown.</li>
+        </ul>
+        <div class="links"><a href="https://tog-dashboard.yusufbeytekin.codes/">Open the prototype</a></div>
+      </div>
+    </article>
+
+    <article class="project">
+      <a class="media" href="https://yusufbeytekin.codes"><img loading="lazy" decoding="async" src="images/car-price-prediction-app.jpg" alt="Car price prediction app showing 91.9% R² from cross-validation"></a>
+      <div class="info">
+        <h3>Car Price Prediction App</h3>
+        <span class="tag">Live on AWS</span>
+        <ul>
+          <li>LightGBM model trained on 9,652 used-car listings scraped from arabam.com; 91.9% R² and 11.6% MAPE in 5-fold cross-validation.</li>
+          <li>Runs on a serverless AWS setup (S3, CloudFront, API Gateway, Lambda containers, ECR), built with Terraform.</li>
+          <li>Keeps costs low with CloudFront caching, API Gateway rate limits and capped Lambda concurrency.</li>
+        </ul>
+        <p class="stack">Python, LightGBM, AWS, Terraform, Cloudflare DNS</p>
+        <div class="links"><a href="https://yusufbeytekin.codes">Try it at yusufbeytekin.codes</a></div>
+      </div>
+    </article>
+  </section>
+
+  <div class="story">
+    <section aria-labelledby="path">
+      <h2 id="path">Where I have been</h2>
+      <div class="timeline">
+        <div class="event">
+          <span class="when">Nov 2026</span>
+          <h3>Mastercard Advisors &amp; Consulting Job Simulation, Forage</h3>
+          <p>Analyzed promotion results from 25 stores, designed a Test &amp; Learn plan with 12 matched store pairs and presented recommendations to the client’s leadership.</p>
+        </div>
+        <div class="event">
+          <span class="when">Feb – Jul 2026</span>
+          <h3>Erasmus exchange, University of Salamanca, Spain</h3>
+          <p>One semester of courses abroad.</p>
+        </div>
+        <div class="event">
+          <span class="when">Nov 2025 – Feb 2026</span>
+          <h3>Student Operations Assistant, Marmara University Sports Center</h3>
+          <p>Daily operations of the university fitness center and sports halls.</p>
+        </div>
+        <div class="event">
+          <span class="when">Since 2025</span>
+          <h3>Volunteer, Community Volunteers Foundation (TOG)</h3>
+          <p>Workshops for children aged 3–6 in the Yarınlara Kartopu project with Yapı Kredi, and disaster volunteering training in an EU-funded project.</p>
+        </div>
+        <div class="event">
+          <span class="when">2024 – 2028 (expected)</span>
+          <h3>Bachelor’s in Statistics, Marmara University</h3>
+          <p>Istanbul, Turkey</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="extras">
+      <h2 id="extras">Also</h2>
+      <div class="extras">
+        <div>
+          <h3>Certificates</h3>
+          <p>HarvardX: Data Science: Building Machine Learning Models</p>
+          <p>IBM: Python for Data Science, AI &amp; Development</p>
+        </div>
+        <div>
+          <h3>Languages</h3>
+          <p>Turkish (native), English (fluent), Spanish (A2)</p>
+        </div>
+        <div>
+          <h3>Tools I use most</h3>
+          <p>Python, PyTorch, Hugging Face, LightGBM, AWS, Terraform</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="travel" aria-labelledby="travel">
+    <div class="travel-head">
+      <h2 id="travel">Away from the screen</h2>
+      <p>Travelling is my favourite way to learn something new. A few of the places I have visited so far:</p>
+    </div>
+    <div class="strip">
+      <figure><img src="images/yusuf-at-the-colosseum.jpg" alt="Yusuf at the Colosseum" loading="lazy"><figcaption>Rome, Italy</figcaption></figure>
+      <figure><img src="images/yusuf-at-the-boboli-gardens.jpg" alt="Yusuf at the Boboli Gardens" loading="lazy"><figcaption>Florence, Italy</figcaption></figure>
+      <figure><img src="images/yusuf-at-the-florence-cathedral-dome.jpg" alt="Yusuf at the Florence Cathedral dome" loading="lazy"><figcaption>Florence, Italy</figcaption></figure>
+      <figure><img src="images/yusuf-at-the-grand-canal.jpg" alt="Yusuf at the Grand Canal" loading="lazy"><figcaption>Venice, Italy</figcaption></figure>
+      <figure><img src="images/yusuf-at-park-guell.jpg" alt="Yusuf at Park Güell" loading="lazy"><figcaption>Barcelona, Spain</figcaption></figure>
+      <figure><img src="images/yusuf-at-the-basque-coast.jpg" alt="Yusuf at the Basque coast" loading="lazy"><figcaption>Gaztelugatxe, Spain</figcaption></figure>
+      <figure><img src="images/yusuf-at-la-concha-bay.jpg" alt="Yusuf at La Concha Bay" loading="lazy"><figcaption>San Sebastián, Spain</figcaption></figure>
+      <figure><img src="images/yusuf-at-the-old-town-of-ghent.jpg" alt="Yusuf at the old town of Ghent" loading="lazy"><figcaption>Ghent, Belgium</figcaption></figure>
+      <figure><img src="images/yusuf-at-an-amsterdam-canal.jpg" alt="Yusuf at an Amsterdam canal" loading="lazy"><figcaption>Amsterdam, Netherlands</figcaption></figure>
+      <figure><img src="images/yusuf-at-the-water-in-stockholm.jpg" alt="Yusuf at the water in Stockholm" loading="lazy"><figcaption>Stockholm, Sweden</figcaption></figure>
+    </div>
+    <div class="strip tall">
+      <figure><img src="images/portrait-of-yusuf-emre-beytekin-in-paris.jpg" alt="Yusuf at the Eiffel Tower" loading="lazy"><figcaption>Paris, France</figcaption></figure>
+      <figure><img src="images/yusuf-at-akdamar-church.jpg" alt="Yusuf at Akdamar Church" loading="lazy"><figcaption>Akdamar Island, Van</figcaption></figure>
+    </div>
+  </section>
+
+  <footer class="closing">
+    <p class="big">Thanks for stopping by. Happy to hear from you.</p>
+    <div class="actions">
+      <a class="btn" href="https://github.com/yusuf3662">GitHub</a>
+      <a class="btn" href="https://yusufbeytekin.codes">yusufbeytekin.codes</a>
+    </div>
+  </footer>
+</main>
+
+<script>
+document.getElementById('copy').addEventListener('click', function () {
+  var btn = this, node = document.getElementById('mail');
+  function select() {
+    var r = document.createRange(); r.selectNodeContents(node);
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    btn.textContent = 'Selected, press Ctrl+C';
+  }
+  try {
+    navigator.clipboard.writeText(node.textContent).then(function () { btn.textContent = 'Copied'; }, select);
+  } catch (e) { select(); }
+});
+</script>
+</body>
+</html>
