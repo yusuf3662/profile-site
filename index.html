@@ -38,16 +38,30 @@
 }
 * { box-sizing: border-box; }
 body {
+  margin: 0;
   background: var(--paper); color: var(--ink);
   font-family: var(--text); font-size: 17px; line-height: 1.6;
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
 }
-.page { max-width: 1120px; margin: 0 auto; padding-block: 40px 56px; display: flex; flex-direction: column; gap: 96px; }
+.page { position: relative; max-width: 1120px; margin: 0 auto; padding-block: 0 56px; display: flex; flex-direction: column; gap: 96px; }
 p { margin: 0; }
 a { color: var(--cobalt); text-underline-offset: 3px; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; border-radius: 4px; }
 h2 { font-family: var(--display); font-weight: 700; font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.05; letter-spacing: -0.02em; margin: 0; }
+
+/* Floating section menu; the language switch stays at the top of the page */
+.menu, .lang { display: flex; gap: 2px; padding: 5px; border: 1px solid var(--rule); border-radius: 999px; }
+.menu { position: sticky; top: 14px; z-index: 10; align-self: center; margin: 14px 0 -72px; background: var(--paper); background: color-mix(in srgb, var(--paper) 78%, transparent); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); }
+.menu a { color: var(--ink); font-size: 0.95rem; font-weight: 600; text-decoration: none; white-space: nowrap; padding: 7px 15px; border-radius: 999px; }
+.menu a:hover { color: var(--cobalt); }
+.menu a[aria-current] { background: var(--tint); color: var(--cobalt); }
+.lang { position: absolute; top: 14px; right: 0; }
+.lang button { font: inherit; font-size: 0.88rem; font-weight: 600; padding: 7px 11px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); cursor: pointer; }
+.lang button:hover { color: var(--ink); }
+.lang button[aria-pressed="true"] { background: var(--tint); color: var(--cobalt); }
+h2[id] { scroll-margin-top: 96px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
 /* Hero */
 .hero { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 48px; align-items: end; }
@@ -102,15 +116,26 @@ h1 span { display: block; }
 .extras h3 { font-size: 1rem; font-weight: 600; margin: 0 0 4px; }
 .extras p { color: var(--muted); font-size: 0.97rem; }
 
+/* Volunteering */
+.volunteer { display: flex; flex-direction: column; gap: 24px; }
+.volunteer figure { margin: 0; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.volunteer img { width: 100%; max-width: 100%; height: auto; border-radius: 16px; display: block; }
+.volunteer figcaption { font-weight: 600; font-size: 0.95rem; }
+.trio { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 4fr); gap: 22px 16px; }
+.trio.pair { grid-template-columns: minmax(0, 9fr) minmax(0, 16fr); }
+.trio.even { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
 /* Travel */
 .travel { display: flex; flex-direction: column; gap: 24px; }
 .travel-head { display: flex; flex-direction: column; gap: 10px; }
 .travel-head p { color: var(--muted); max-width: 56ch; }
-.strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 16px; }
+.strip { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 22px 16px; }
 .strip.tall { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .strip figure { margin: 0; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .strip img { width: 100%; max-width: 100%; height: auto; border-radius: 16px; display: block; }
-.strip:not(.tall) figure:last-child:nth-child(odd) { grid-column: 1 / -1; }
+/* Rows of three, with the last two photos sharing a wider row */
+.strip:not(.tall) figure { grid-column: span 2; }
+.strip:not(.tall) figure:nth-last-child(-n+2) { grid-column: span 3; }
 .strip figcaption { font-weight: 600; font-size: 0.95rem; }
 
 /* Also */
@@ -134,12 +159,17 @@ h1 span { display: block; }
 }
 @media (max-width: 720px) {
   body { font-size: 16px; }
-  .page { padding-block: 24px 44px; gap: 64px; }
+  .page { padding-block: 0 44px; gap: 64px; }
+  .menu { display: none; }
+  .lang { position: static; align-self: flex-end; margin: 10px 0 -52px; }
+  h2[id] { scroll-margin-top: 24px; }
   .hero { grid-template-columns: 1fr; gap: 24px; }
   .portrait { order: -1; }
   .portrait img { aspect-ratio: 5 / 4; object-position: 50% 70%; border-radius: 18px; }
   .hero-text { gap: 16px; }
   .strip { grid-template-columns: 1fr; gap: 18px; }
+  .strip:not(.tall) figure, .strip:not(.tall) figure:nth-last-child(-n+2) { grid-column: auto; }
+  .trio, .trio.pair, .trio.even { grid-template-columns: 1fr; gap: 18px; }
   .strip.tall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .closing { grid-template-columns: 1fr; }
   .certs { grid-template-columns: 1fr; }
@@ -150,12 +180,21 @@ h1 span { display: block; }
 <body>
 
 <main class="page">
+  <nav class="menu" aria-label="Sections">
+    <a href="#work" data-tr="Projeler">Projects</a>
+    <a href="#volunteer">TOG</a>
+    <a href="#travel" data-tr="Gezdiğim yerler">Travel</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language / Dil">
+    <button type="button" data-lang="tr" lang="tr" aria-pressed="false" aria-label="Türkçe">TR</button>
+    <button type="button" data-lang="en" lang="en" aria-pressed="true" aria-label="English">EN</button>
+  </div>
   <header class="hero">
     <div class="hero-text">
-      <p class="place">Istanbul, Turkey</p>
+      <p class="place" data-tr="İstanbul, Türkiye">Istanbul, Turkey</p>
       <h1><span>Yusuf Emre</span><span>Beytekin</span></h1>
-      <p class="statement">Data science and AI student who learns by building and loves exploring new places.</p>
-      <p class="bio">I am a third-year Statistics student at Marmara University. I like picking up new tools, turning ideas into working projects and seeing how things are done in other places. I spent February to July 2026 at the University of Salamanca in Spain as an Erasmus exchange student, and I travel whenever I get the chance.</p>
+      <p class="statement" data-tr="Üreterek öğrenen, yeni yerler keşfetmeyi seven bir veri bilimi ve yapay zekâ öğrencisi.">Data science and AI student who learns by building and loves exploring new places.</p>
+      <p class="bio" data-tr="Marmara Üniversitesi İstatistik bölümünde 3. sınıf öğrencisiyim. Yeni araçlar öğrenmeyi, fikirleri çalışan projelere dönüştürmeyi ve işlerin başka yerlerde nasıl yapıldığını görmeyi seviyorum. Şubat–Temmuz 2026 arasında Erasmus öğrencisi olarak İspanya’da, Salamanca Üniversitesi’ndeydim. Fırsat buldukça da seyahat ediyorum.">I am a third-year Statistics student at Marmara University. I like picking up new tools, turning ideas into working projects and seeing how things are done in other places. I spent February to July 2026 at the University of Salamanca in Spain as an Erasmus exchange student, and I travel whenever I get the chance.</p>
       <div class="actions">
         <a class="btn solid" href="https://github.com/yusuf3662">GitHub</a>
         <button class="btn" id="copy" type="button">Copy email</button>
@@ -169,116 +208,137 @@ h1 span { display: block; }
 
   <section class="work" aria-labelledby="work">
     <div class="work-head">
-      <h2 id="work">Things I have built</h2>
-      <p>Three projects, from a language model competition to a model running live in the cloud and a volunteer admin panel.</p>
+      <h2 id="work" data-tr="Geliştirdiğim projeler">Things I have built</h2>
+      <p data-tr="Bir dil modeli yarışmasından bulutta canlı çalışan bir modele ve gönüllüler için bir yönetim paneline uzanan üç proje.">Three projects, from a language model competition to a model running live in the cloud and a volunteer admin panel.</p>
     </div>
 
     <article class="project">
-      <a class="media" href="https://www.kaggle.com/competitions/hepsiburada-hackathon-kaggle-etabi/overview"><img loading="lazy" decoding="async" src="images/kaggle-page-of-the-hepsiburada-hackathon.jpg" alt="Kaggle page of the Hepsiburada Hackathon, TEKNOFEST 2025"></a>
+      <a class="media" href="https://www.kaggle.com/competitions/hepsiburada-hackathon-kaggle-etabi/overview"><img loading="lazy" decoding="async" src="images/kaggle-page-of-the-hepsiburada-hackathon.jpg" alt="Kaggle page of the Hepsiburada Hackathon, TEKNOFEST 2025" data-tr-alt="TEKNOFEST 2025 Hepsiburada Hackathonu Kaggle sayfası"></a>
       <div class="info">
-        <h3>Hepsiburada NLP Competition</h3>
-        <span class="tag">Top 20 of 255 teams</span>
-        <p>Kaggle stage of the TEKNOFEST 2025 Hepsiburada hackathon on AI-supported address resolution, held from 15 to 28 August 2025 with 687 participants.</p>
+        <h3 data-tr="Hepsiburada NLP Yarışması">Hepsiburada NLP Competition</h3>
+        <span class="tag" data-tr="255 takım içinde ilk 20">Top 20 of 255 teams</span>
+        <p data-tr="TEKNOFEST 2025 Hepsiburada yapay zekâ destekli adres çözümleme hackathonunun Kaggle etabı. 15–28 Ağustos 2025 tarihlerinde 687 katılımcıyla düzenlendi.">Kaggle stage of the TEKNOFEST 2025 Hepsiburada hackathon on AI-supported address resolution, held from 15 to 28 August 2025 with 687 participants.</p>
         <ul>
-          <li>Fine-tuned XLM-RoBERTa with LoRA to classify Turkish address text.</li>
-          <li>Built the full pipeline in PyTorch and Hugging Face, with Regex preprocessing.</li>
-          <li>Improved results with data augmentation and gradient accumulation.</li>
+          <li data-tr="Türkçe adres metinlerini sınıflandırmak için XLM-RoBERTa modeline LoRA ile ince ayar yaptım.">Fine-tuned XLM-RoBERTa with LoRA to classify Turkish address text.</li>
+          <li data-tr="Regex ile ön işleme dahil tüm süreci PyTorch ve Hugging Face ile kurdum.">Built the full pipeline in PyTorch and Hugging Face, with Regex preprocessing.</li>
+          <li data-tr="Veri artırma ve gradient accumulation ile sonuçları iyileştirdim.">Improved results with data augmentation and gradient accumulation.</li>
         </ul>
         <p class="stack">Python, PyTorch, Hugging Face, LoRA</p>
         <div class="links">
-          <a href="https://www.kaggle.com/competitions/hepsiburada-hackathon-kaggle-etabi/overview">Competition on Kaggle</a>
-          <a href="https://www.kaggle.com/competitions/hepsiburada-hackathon-kaggle-etabi/leaderboard">Leaderboard</a>
-          <a href="https://github.com/yusuf3662/hepsiburada_address_classification">Source code</a>
+          <a href="https://www.kaggle.com/competitions/hepsiburada-hackathon-kaggle-etabi/overview" data-tr="Kaggle’daki yarışma sayfası">Competition on Kaggle</a>
+          <a href="https://www.kaggle.com/competitions/hepsiburada-hackathon-kaggle-etabi/leaderboard" data-tr="Sıralama">Leaderboard</a>
+          <a href="https://github.com/yusuf3662/hepsiburada_address_classification" data-tr="Kaynak kod">Source code</a>
         </div>
       </div>
     </article>
 
     <article class="project flip">
-      <a class="media" href="https://yusufbeytekin.codes"><img loading="lazy" decoding="async" src="images/car-price-prediction-app.jpg" alt="Car price prediction app showing 91.9% R² from cross-validation"></a>
+      <a class="media" href="https://yusufbeytekin.codes"><img loading="lazy" decoding="async" src="images/car-price-prediction-app.jpg" alt="Car price prediction app showing 91.9% R² from cross-validation" data-tr-alt="Çapraz doğrulamada %91,9 R² gösteren araç fiyat tahmin uygulaması"></a>
       <div class="info">
-        <h3>Car Price Prediction App</h3>
-        <span class="tag">Live on AWS</span>
+        <h3 data-tr="Araç Fiyat Tahmin Uygulaması">Car Price Prediction App</h3>
+        <span class="tag" data-tr="AWS’de yayında">Live on AWS</span>
         <ul>
-          <li>LightGBM model trained on 9,652 used-car listings scraped from arabam.com; 91.9% R² and 11.6% MAPE in 5-fold cross-validation.</li>
-          <li>Runs on a serverless AWS setup (S3, CloudFront, API Gateway, Lambda containers, ECR), built with Terraform.</li>
-          <li>Keeps costs low with CloudFront caching, API Gateway rate limits and capped Lambda concurrency.</li>
+          <li data-tr="arabam.com’dan kazınan 9.652 ikinci el araç ilanıyla eğitilen LightGBM modeli; 5 katlı çapraz doğrulamada %91,9 R² ve %11,6 MAPE.">LightGBM model trained on 9,652 used-car listings scraped from arabam.com; 91.9% R² and 11.6% MAPE in 5-fold cross-validation.</li>
+          <li data-tr="Terraform ile kurulan sunucusuz bir AWS altyapısında çalışıyor (S3, CloudFront, API Gateway, Lambda container, ECR).">Runs on a serverless AWS setup (S3, CloudFront, API Gateway, Lambda containers, ECR), built with Terraform.</li>
+          <li data-tr="CloudFront önbelleği, API Gateway istek sınırları ve sınırlı Lambda eşzamanlılığı sayesinde maliyeti düşük tutuyor.">Keeps costs low with CloudFront caching, API Gateway rate limits and capped Lambda concurrency.</li>
         </ul>
         <p class="stack">Python, LightGBM, AWS, Terraform, Cloudflare DNS</p>
-        <div class="links"><a href="https://yusufbeytekin.codes">Try it at yusufbeytekin.codes</a></div>
+        <div class="links"><a href="https://yusufbeytekin.codes" data-tr="yusufbeytekin.codes adresinde dene">Try it at yusufbeytekin.codes</a></div>
       </div>
     </article>
 
     <article class="project">
-      <a class="media" href="https://tog-dashboard.yusufbeytekin.codes/"><img loading="lazy" decoding="async" src="images/overview-page-of-the-tog-admin-panel.jpg" alt="Overview page of the TOG admin panel"></a>
+      <a class="media" href="https://tog-dashboard.yusufbeytekin.codes/"><img loading="lazy" decoding="async" src="images/overview-page-of-the-tog-admin-panel.jpg" alt="Overview page of the TOG admin panel" data-tr-alt="TOG yönetim panelinin genel bakış sayfası"></a>
       <div class="info">
-        <h3>TOG Volunteer Analytics Dashboard</h3>
-        <span class="tag">Admin panel prototype</span>
-        <p>I have been an active volunteer at TOG (Community Volunteers Foundation) for a year and a half. Since 2002, the foundation has supported young people running social responsibility projects through university clubs across Turkey, and it is now preparing a mobile app for its volunteers. When the app needed help with its data, I took the chance to volunteer on the technical side too: I analyzed the data and turned it into an admin panel for the foundation’s managers.</p>
+        <h3 data-tr="TOG Gönüllü Analitiği Paneli">TOG Volunteer Analytics Dashboard</h3>
+        <span class="tag" data-tr="Yönetim paneli prototipi">Admin panel prototype</span>
+        <p data-tr="Bir buçuk yıldır Toplum Gönüllüleri Vakfı’nda (TOG) aktif gönüllüyüm. Vakıf, 2002’den beri Türkiye’nin dört bir yanındaki üniversite kulüpleri aracılığıyla sosyal sorumluluk projeleri yürüten gençleri destekliyor ve şimdi gönüllüleri için bir mobil uygulama hazırlıyor. Uygulamanın verileri için desteğe ihtiyaç duyulunca teknik tarafta da gönüllü oldum: Verileri analiz edip vakıf yöneticileri için bir yönetim paneline dönüştürdüm.">I have been an active volunteer at TOG (Community Volunteers Foundation) for a year and a half. Since 2002, the foundation has supported young people running social responsibility projects through university clubs across Turkey, and it is now preparing a mobile app for its volunteers. When the app needed help with its data, I took the chance to volunteer on the technical side too: I analyzed the data and turned it into an admin panel for the foundation’s managers.</p>
         <ul>
-          <li>Nine views cover volunteers and onboarding, university communities, events and impact, training, engagement, roles and data quality.</li>
-          <li>Every view can be filtered by period and is compared with the same period a year earlier.</li>
-          <li>Wrote a dictionary of 18 metrics, each with its formula, source tables, owner team and whether today’s backend can already calculate it.</li>
-          <li>Runs on synthetic data, so no real volunteer information is shown.</li>
+          <li data-tr="Dokuz ekran; gönüllüleri ve katılım sürecini, üniversite topluluklarını, etkinlikleri ve etkiyi, eğitimleri, bağlılığı, rolleri ve veri kalitesini kapsıyor.">Nine views cover volunteers and onboarding, university communities, events and impact, training, engagement, roles and data quality.</li>
+          <li data-tr="Her ekran döneme göre filtrelenebiliyor ve bir önceki yılın aynı dönemiyle karşılaştırılıyor.">Every view can be filtered by period and is compared with the same period a year earlier.</li>
+          <li data-tr="18 metriklik bir sözlük yazdım; her metriğin formülü, kaynak tabloları, sorumlu ekibi ve bugünkü altyapıyla hesaplanıp hesaplanamadığı belirtiliyor.">Wrote a dictionary of 18 metrics, each with its formula, source tables, owner team and whether today’s backend can already calculate it.</li>
+          <li data-tr="Sentetik veriyle çalışıyor, gerçek gönüllü bilgisi gösterilmiyor.">Runs on synthetic data, so no real volunteer information is shown.</li>
         </ul>
-        <div class="links"><a href="https://tog-dashboard.yusufbeytekin.codes/">Open the prototype</a></div>
+        <div class="links"><a href="https://tog-dashboard.yusufbeytekin.codes/" data-tr="Prototipi aç">Open the prototype</a></div>
       </div>
     </article>
   </section>
 
+  <section class="volunteer" aria-labelledby="volunteer">
+    <div class="travel-head">
+      <h2 id="volunteer" data-tr="TOG’da gönüllülük">Volunteering with TOG</h2>
+      <p data-tr="2025’ten beri Toplum Gönüllüleri Vakfı’nda (TOG) gönüllüyüm. Yapı Kredi iş birliğiyle yürütülen Yarınlara Kartopu projesinde 3–6 yaş arası çocuklarla atölyeler yürütüyorum. TOG’un Afet Gönüllülüğü eğitimini de tamamladım.">I have been volunteering with the Community Volunteers Foundation (TOG) since 2025. In the Yarınlara Kartopu project, run in partnership with Yapı Kredi, I lead workshops for children aged 3 to 6. I have also completed TOG’s disaster volunteering training.</p>
+    </div>
+    <figure><img src="images/tog-team-at-a-kindergarten.jpg" width="1600" height="900" alt="TOG volunteers in red vests in front of a kindergarten" data-tr-alt="Anaokulunun önünde kırmızı yelekli TOG gönüllüleri" loading="lazy"><figcaption lang="tr">Yarınlara Kartopu Projesi</figcaption></figure>
+    <div class="trio pair">
+      <figure><img src="images/tog-workshop-with-children.jpg" width="900" height="1200" alt="Two TOG volunteers with children holding plush toys at a workshop" data-tr-alt="Atölyede peluş oyuncak tutan çocuklarla iki TOG gönüllüsü" loading="lazy"></figure>
+      <figure><img src="images/tog-volunteers-group.jpg" width="1400" height="1050" alt="A large group of TOG volunteers making heart shapes with their hands" data-tr-alt="Elleriyle kalp yapan kalabalık bir TOG gönüllü grubu" loading="lazy"><figcaption lang="tr">Afet Eğitimi</figcaption></figure>
+    </div>
+    <div class="trio">
+      <figure><img src="images/tog-reading-to-a-class.jpg" width="1000" height="1000" alt="Reading a picture book aloud to a class of young children" data-tr-alt="Küçük çocuklardan oluşan bir sınıfa resimli kitap okuma" loading="lazy"><figcaption lang="tr">Bedenim Benim Projesi</figcaption></figure>
+      <figure><img src="images/tog-project-planning-workshop.jpg" width="900" height="675" alt="Three volunteers presenting a hand-drawn project poster" data-tr-alt="Elle çizilmiş proje posterini sunan üç gönüllü" loading="lazy"><figcaption lang="tr">Anahtar Eğitimi</figcaption></figure>
+      <figure><img src="images/tog-workshop-team.jpg" width="1100" height="825" alt="Seven TOG volunteers standing behind a table of children holding plush toys" data-tr-alt="Peluş oyuncak tutan çocukların masasının arkasında duran yedi TOG gönüllüsü" loading="lazy"></figure>
+    </div>
+    <div class="trio even">
+      <figure><img src="images/tog-team-meeting.jpg" width="1000" height="750" alt="TOG volunteers sitting around a long table" data-tr-alt="Uzun bir masanın çevresinde oturan TOG gönüllüleri" loading="lazy"></figure>
+      <figure><img src="images/tog-volunteers-get-together.jpg" width="1000" height="750" alt="TOG volunteers posing together indoors" data-tr-alt="Birlikte poz veren TOG gönüllüleri" loading="lazy"></figure>
+    </div>
+  </section>
+
   <section class="travel" aria-labelledby="travel">
     <div class="travel-head">
-      <h2 id="travel">Away from the screen</h2>
-      <p>Travelling is my favourite way to learn something new. A few of the places I have visited so far:</p>
+      <h2 id="travel" data-tr="Ekrandan uzakta">Away from the screen</h2>
+      <p data-tr="Yeni bir şeyler öğrenmenin en sevdiğim yolu seyahat etmek. Şimdiye kadar gezdiğim yerlerden bazıları:">Travelling is my favourite way to learn something new. A few of the places I have visited so far:</p>
     </div>
     <div class="strip">
-      <figure><img src="images/yusuf-at-the-colosseum.jpg" alt="Yusuf at the Colosseum" loading="lazy"><figcaption>Rome, Italy</figcaption></figure>
-      <figure><img src="images/yusuf-at-the-boboli-gardens.jpg" alt="Yusuf at the Boboli Gardens" loading="lazy"><figcaption>Florence, Italy</figcaption></figure>
-      <figure><img src="images/yusuf-at-the-florence-cathedral-dome.jpg" alt="Yusuf at the Florence Cathedral dome" loading="lazy"><figcaption>Florence, Italy</figcaption></figure>
-      <figure><img src="images/yusuf-at-the-grand-canal.jpg" alt="Yusuf at the Grand Canal" loading="lazy"><figcaption>Venice, Italy</figcaption></figure>
-      <figure><img src="images/yusuf-at-park-guell.jpg" alt="Yusuf at Park Güell" loading="lazy"><figcaption>Barcelona, Spain</figcaption></figure>
-      <figure><img src="images/yusuf-at-the-basque-coast.jpg" alt="Yusuf at the Basque coast" loading="lazy"><figcaption>Gaztelugatxe, Spain</figcaption></figure>
-      <figure><img src="images/yusuf-at-la-concha-bay.jpg" alt="Yusuf at La Concha Bay" loading="lazy"><figcaption>San Sebastián, Spain</figcaption></figure>
-      <figure><img src="images/yusuf-at-the-old-town-of-ghent.jpg" alt="Yusuf at the old town of Ghent" loading="lazy"><figcaption>Ghent, Belgium</figcaption></figure>
-      <figure><img src="images/yusuf-at-an-amsterdam-canal.jpg" alt="Yusuf at an Amsterdam canal" loading="lazy"><figcaption>Amsterdam, Netherlands</figcaption></figure>
-      <figure><img src="images/yusuf-at-the-water-in-stockholm.jpg" alt="Yusuf at the water in Stockholm" loading="lazy"><figcaption>Stockholm, Sweden</figcaption></figure>
-      <figure><img src="images/yusuf-at-st-mary-s-basilica-in-krak-w.jpg" alt="Yusuf at St. Mary's Basilica in Kraków" loading="lazy"><figcaption>Kraków, Poland</figcaption></figure>
+      <figure><img src="images/yusuf-at-the-colosseum.jpg" alt="Yusuf at the Colosseum" loading="lazy"><figcaption data-tr="Roma, İtalya">Rome, Italy</figcaption></figure>
+      <figure><img src="images/yusuf-at-the-boboli-gardens.jpg" alt="Yusuf at the Boboli Gardens" loading="lazy"><figcaption data-tr="Floransa, İtalya">Florence, Italy</figcaption></figure>
+      <figure><img src="images/yusuf-at-the-florence-cathedral-dome.jpg" alt="Yusuf at the Florence Cathedral dome" loading="lazy"><figcaption data-tr="Floransa, İtalya">Florence, Italy</figcaption></figure>
+      <figure><img src="images/yusuf-at-park-guell.jpg" alt="Yusuf at Park Güell" loading="lazy"><figcaption data-tr="Barselona, İspanya">Barcelona, Spain</figcaption></figure>
+      <figure><img src="images/yusuf-at-the-basque-coast.jpg" alt="Yusuf at the Basque coast" loading="lazy"><figcaption data-tr="Gaztelugatxe, İspanya">Gaztelugatxe, Spain</figcaption></figure>
+      <figure><img src="images/yusuf-at-la-concha-bay.jpg" alt="Yusuf at La Concha Bay" loading="lazy"><figcaption data-tr="San Sebastián, İspanya">San Sebastián, Spain</figcaption></figure>
+      <figure><img src="images/yusuf-at-an-amsterdam-canal.jpg" alt="Yusuf at an Amsterdam canal" loading="lazy"><figcaption data-tr="Amsterdam, Hollanda">Amsterdam, Netherlands</figcaption></figure>
+      <figure><img src="images/yusuf-at-the-water-in-stockholm.jpg" alt="Yusuf at the water in Stockholm" loading="lazy"><figcaption data-tr="Stockholm, İsveç">Stockholm, Sweden</figcaption></figure>
+      <figure><img src="images/yusuf-at-st-mary-s-basilica-in-krak-w.jpg" alt="Yusuf at St. Mary's Basilica in Kraków" loading="lazy"><figcaption data-tr="Krakov, Polonya">Kraków, Poland</figcaption></figure>
+      <figure><img src="images/yusuf-at-the-old-town-of-ghent.jpg" alt="Yusuf at the old town of Ghent" loading="lazy"><figcaption data-tr="Gent, Belçika">Ghent, Belgium</figcaption></figure>
+      <figure><img src="images/yusuf-at-the-grand-canal.jpg" alt="Yusuf at the Grand Canal" loading="lazy"><figcaption data-tr="Venedik, İtalya">Venice, Italy</figcaption></figure>
     </div>
     <div class="strip tall">
-      <figure><img src="images/portrait-of-yusuf-emre-beytekin-in-paris.jpg" alt="Yusuf at the Eiffel Tower" loading="lazy"><figcaption>Paris, France</figcaption></figure>
-      <figure><img src="images/yusuf-at-akdamar-church.jpg" alt="Yusuf at Akdamar Church" loading="lazy"><figcaption>Akdamar Island, Van</figcaption></figure>
-      <figure><img src="images/yusuf-at-the-bmw-headquarters-in-munich.jpg" alt="Yusuf at the BMW headquarters in Munich" loading="lazy"><figcaption>Munich, Germany</figcaption></figure>
-      <figure><img src="images/yusuf-at-the-berlin-tv-tower.jpg" alt="Yusuf at the Berlin TV Tower" loading="lazy"><figcaption>Berlin, Germany</figcaption></figure>
+      <figure><img src="images/portrait-of-yusuf-emre-beytekin-in-paris.jpg" alt="Yusuf at the Eiffel Tower" loading="lazy"><figcaption data-tr="Paris, Fransa">Paris, France</figcaption></figure>
+      <figure><img src="images/yusuf-at-akdamar-church.jpg" alt="Yusuf at Akdamar Church" loading="lazy"><figcaption data-tr="Akdamar Adası, Van">Akdamar Island, Van</figcaption></figure>
+      <figure><img src="images/yusuf-at-the-bmw-headquarters-in-munich.jpg" alt="Yusuf at the BMW headquarters in Munich" loading="lazy"><figcaption data-tr="Münih, Almanya">Munich, Germany</figcaption></figure>
+      <figure><img src="images/yusuf-at-the-berlin-tv-tower.jpg" alt="Yusuf at the Berlin TV Tower" loading="lazy"><figcaption data-tr="Berlin, Almanya">Berlin, Germany</figcaption></figure>
     </div>
   </section>
 
   <section class="also" aria-labelledby="extras">
-    <h2 id="extras">Also</h2>
+    <h2 id="extras" data-tr="Ayrıca">Also</h2>
     <div class="certs">
       <a class="cert" href="https://courses.edx.org/certificates/942eca2e27b644cab75e93c02e696524">
         <img src="images/harvardx-verified-certificate-for-data-s.jpg" alt="HarvardX verified certificate for Data Science: Building Machine Learning Models" loading="lazy">
         <span class="cert-name">Data Science: Building Machine Learning Models</span>
-        <span class="cert-meta">HarvardX, edX &middot; August 2025 &middot; Verify</span>
+        <span class="cert-meta" data-tr="HarvardX, edX &middot; Ağustos 2025 &middot; Doğrula">HarvardX, edX &middot; August 2025 &middot; Verify</span>
       </a>
       <a class="cert" href="https://www.coursera.org/account/accomplishments/verify/VUK64GH8VQAJ">
         <img src="images/ibm-course-certificate-for-python-for-da.jpg" alt="IBM course certificate for Python for Data Science and AI on Coursera" loading="lazy">
         <span class="cert-name">Python for Data Science, AI &amp; Development</span>
-        <span class="cert-meta">IBM, Coursera &middot; July 2025 &middot; Verify</span>
+        <span class="cert-meta" data-tr="IBM, Coursera &middot; Temmuz 2025 &middot; Doğrula">IBM, Coursera &middot; July 2025 &middot; Verify</span>
       </a>
     </div>
     <div class="extras">
       <div>
-        <h3>Languages</h3>
-        <p>Turkish (native), English (fluent), Spanish (A2)</p>
+        <h3 data-tr="Diller">Languages</h3>
+        <p data-tr="Türkçe (ana dil), İngilizce (akıcı), İspanyolca (A2)">Turkish (native), English (fluent), Spanish (A2)</p>
       </div>
       <div>
-        <h3>Tools I use most</h3>
+        <h3 data-tr="En çok kullandığım araçlar">Tools I use most</h3>
         <p>Python, PyTorch, Hugging Face, LightGBM, AWS, Terraform</p>
       </div>
     </div>
   </section>
 
   <footer class="closing">
-    <p class="big">Thanks for stopping by. Happy to hear from you.</p>
+    <p class="big" data-tr="Uğradığın için teşekkürler. Yazarsan sevinirim.">Thanks for stopping by. Happy to hear from you.</p>
     <div class="actions">
       <a class="btn" href="https://github.com/yusuf3662">GitHub</a>
       <a class="btn" href="https://yusufbeytekin.codes">yusufbeytekin.codes</a>
@@ -287,17 +347,62 @@ h1 span { display: block; }
 </main>
 
 <script>
+// Turkish text lives in data-tr / data-tr-alt; the English original stays in the markup.
+var lang = 'en';
+var copyText = { en: ['Copy email', 'Copied', 'Selected, press Ctrl+C'], tr: ['E-postayı kopyala', 'Kopyalandı', 'Seçildi, Ctrl+C ile kopyala'] };
+function setLang(next) {
+  lang = next === 'tr' ? 'tr' : 'en';
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-tr]').forEach(function (el) {
+    if (el.dataset.en === undefined) el.dataset.en = el.textContent;
+    el.textContent = el.dataset[lang];
+  });
+  document.querySelectorAll('[data-tr-alt]').forEach(function (el) {
+    if (el.dataset.enAlt === undefined) el.dataset.enAlt = el.alt;
+    el.alt = el.dataset[lang + 'Alt'];
+  });
+  document.querySelectorAll('.lang button').forEach(function (b) {
+    b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
+  });
+  document.getElementById('copy').textContent = copyText[lang][0];
+}
+document.querySelectorAll('.lang button').forEach(function (b) {
+  b.addEventListener('click', function () {
+    setLang(b.dataset.lang);
+    try { localStorage.setItem('lang', lang); } catch (e) {}
+  });
+});
+(function () {
+  var wanted = new URLSearchParams(location.search).get('lang');
+  try { wanted = wanted || localStorage.getItem('lang'); } catch (e) {}
+  if (wanted === 'tr') setLang('tr');
+})();
+
 document.getElementById('copy').addEventListener('click', function () {
   var btn = this, node = document.getElementById('mail');
   function select() {
     var r = document.createRange(); r.selectNodeContents(node);
     var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
-    btn.textContent = 'Selected, press Ctrl+C';
+    btn.textContent = copyText[lang][2];
   }
   try {
-    navigator.clipboard.writeText(node.textContent).then(function () { btn.textContent = 'Copied'; }, select);
+    navigator.clipboard.writeText(node.textContent).then(function () { btn.textContent = copyText[lang][1]; }, select);
   } catch (e) { select(); }
 });
+
+  // Mark the section being read in the floating menu
+  (function () {
+    var links = [].slice.call(document.querySelectorAll('.menu a'));
+    function mark() {
+      links.forEach(function (a) {
+        var r = document.querySelector(a.getAttribute('href')).closest('section').getBoundingClientRect();
+        if (r.top < 200 && r.bottom > 200) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      });
+    }
+    addEventListener('scroll', mark, { passive: true });
+    addEventListener('resize', mark);
+    mark();
+  })();
 </script>
 
 </body>
